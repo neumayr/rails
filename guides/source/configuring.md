@@ -2768,6 +2768,15 @@ the context of an Action View template. The default is
 Proc.new { |html_tag, instance| content_tag :div, html_tag, class: "field_with_errors" }
 ```
 
+#### `config.action_view.field_error_html_options`
+
+Specify a hash used to merge into input tags that refer to attributes with errors.
+The default is `{}`. E.g. set up custom CSS class or custom data-attributes.
+
+```ruby
+{ class: "is-invalid", data: { error: "invalid" } }
+```
+
 #### `config.action_view.default_form_builder`
 
 Tells Rails which form builder to use by default. The default is

@@ -199,6 +199,10 @@ module ActionView # :nodoc:
 
     @field_error_proc = ActiveSupport::Ractors.shareable_proc { |html_tag, instance| content_tag :div, html_tag, class: "field_with_errors" }
 
+    # Specify a hash used to merge into options of tags that refer to attributes with errors.
+    # e.g., ActionView::Base.field_error_html_options = { class: "is-invalid" }
+    cattr_accessor :field_error_html_options, default: {}
+
     # How to complete the streaming when an exception occurs.
     # This is our best guess: first try to close the attribute, then the tag.
     singleton_class.attr_accessor :streaming_completion_on_exception
